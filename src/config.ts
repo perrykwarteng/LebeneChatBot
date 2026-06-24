@@ -4,9 +4,10 @@ dotenv.config();
 
 export const config = {
   port: process.env.PORT || 6500,
-  databaseUrl:
-    process.env.DATABASE_URL || "",
+  databaseUrl: process.env.DATABASE_URL || "",
   provider: (process.env.LLM_PROVIDER || "openai") as "openai" | "anthropic",
+  maxTokens: Number(process.env.LLM_MAX_TOKENS) || 250,
+  temperature: Number(process.env.LLM_TEMPERATURE) || 0.3,
   openai: {
     apiKey: process.env.OPENAI_API_KEY || "",
     model: process.env.OPENAI_MODEL || "gpt-5.4",

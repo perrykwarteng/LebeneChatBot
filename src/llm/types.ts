@@ -4,14 +4,23 @@ export interface ToolCall {
   arguments: string;
 }
 
+export interface Usage {
+  inputTokens: number;
+  outputTokens: number;
+  totalTokens?: number;
+}
+
 export interface StreamResult {
   content: string;
   toolCalls: ToolCall[];
+  usage?: Usage;
 }
 
 export interface ProviderConfig {
   apiKey: string;
   model: string;
+  maxTokens?: number;
+  temperature?: number;
 }
 
 export function toOpenAITools(tools: { name: string; description: string; input_schema: Record<string, unknown> }[]) {
